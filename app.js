@@ -1,0 +1,50 @@
+const products = [
+ {id:1,brand:"NIKE",name:"Air Max Pulse",category:"Lifestyle",price:145000,usd:99,image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85",tag:"BEST SELLER",desc:"A bold everyday silhouette with cushioned comfort and a confident profile."},
+ {id:2,brand:"JORDAN",name:"Air Jordan Retro High",category:"Basketball",price:285000,usd:195,image:"https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=900&q=85",tag:"ICONIC",desc:"A court-inspired classic made for a standout rotation."},
+ {id:3,brand:"ADIDAS",name:"Forum Low Classic",category:"Lifestyle",price:168000,usd:115,image:"https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=900&q=85",tag:"NEW ARRIVAL",desc:"Clean lines and timeless proportions meet modern everyday versatility."},
+ {id:4,brand:"NEW BALANCE",name:"9060 Stone Grey",category:"Lifestyle",price:220000,usd:150,image:"https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=900&q=85",tag:"VEXORA PICK",desc:"A layered runner-inspired design with a distinctive modern shape."},
+ {id:5,brand:"NIKE",name:"Zoom Runner Pro",category:"Running",price:195000,usd:133,image:"https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=900&q=85",tag:"PERFORMANCE",desc:"Lightweight styling for active days and everyday movement."},
+ {id:6,brand:"PUMA",name:"Suede Street",category:"Lifestyle",price:125000,usd:85,image:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=85",tag:"EVERYDAY",desc:"A streetwear staple with a low-profile shape and easy styling."},
+ {id:7,brand:"JORDAN",name:"Flight Court Mid",category:"Basketball",price:245000,usd:167,image:"https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&w=900&q=85",tag:"LIMITED EDITION",desc:"A confident mid-top look inspired by basketball heritage."},
+ {id:8,brand:"ADIDAS",name:"Ultraboost Motion",category:"Running",price:235000,usd:160,image:"https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=900&q=85",tag:"RUN READY",desc:"A sporty everyday option with a streamlined athletic look."}
+];
+let currency = "NGN", activeCategory = "All", selectedProduct = null, selectedSize = null;
+let cart = JSON.parse(localStorage.getItem("vexora-cart") || "[]");
+let wishlist = JSON.parse(localStorage.getItem("vexora-wishlist") || "[]");
+const $ = id => document.getElementById(id);
+const money = p => currency === "NGN" ? new Intl.NumberFormat("en-NG",{style:"currency",currency:"NGN",maximumFractionDigits:0}).format(p.price) : new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(p.usd);
+function save(){localStorage.setItem("vexora-cart",JSON.stringify(cart));localStorage.setItem("vexora-wishlist",JSON.stringify(wishlist));}
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove("show"),2200);}
+function renderProducts(){
+ let q=$("searchInput").value.trim().toLowerCase(), sort=$("sortSelect").value;
+ let list=products.filter(p=>(activeCategory==="All"||p.category===activeCategory)&&(!q||`${p.name} ${p.brand} ${p.category}`.toLowerCase().includes(q)));
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);if(sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name));
+ $("productGrid").innerHTML=list.length?list.map(p=>`<article class="product-card" data-id="${p.id}"><div class="product-image"><img loading="lazy" src="${p.image}" alt="${p.name}"><span class="product-tag">${p.tag}</span><button class="wish-btn ${wishlist.includes(p.id)?"active":""}" data-wish="${p.id}" aria-label="Add ${p.name} to wishlist">${wishlist.includes(p.id)?"♥":"♡"}</button><button class="quick-add" data-quick="${p.id}">QUICK ADD +</button></div><div class="product-info"><div class="product-brand">${p.brand}</div><h3 class="product-name">${p.name}</h3><div class="product-meta"><span>${p.category.toUpperCase()}</span><span class="product-price">${money(p)}</span></div></div></article>`).join(""):`<div class="empty-results"><h3>NO PAIRS FOUND.</h3><p>Try another search or category.</p></div>`;
+}
+function updateCart(){
+ $("cartCount").textContent=cart.reduce((n,x)=>n+x.qty,0);$("drawerCount").textContent=`(${cart.reduce((n,x)=>n+x.qty,0)})`;
+ $("cartItems").innerHTML=cart.map(x=>{let p=products.find(p=>p.id===x.id);return `<div class="cart-row"><img src="${p.image}" alt="${p.name}"><div><h4>${p.name}</h4><small>${p.brand} · SIZE ${x.size}</small><div class="qty-control"><button data-qty="${p.id}|${x.size}|-1">−</button><span>${x.qty}</span><button data-qty="${p.id}|${x.size}|1">+</button></div></div><div><div class="line-price">${money(p)}</div><button class="remove-item" data-remove="${p.id}|${x.size}">Remove</button></div></div>`}).join("");
+ let empty=cart.length===0;$("cartEmpty").style.display=empty?"block":"none";$("cartSummary").style.display=empty?"none":"block";
+ let total=cart.reduce((sum,x)=>sum+products.find(p=>p.id===x.id)[currency==="NGN"?"price":"usd"]*x.qty,0);
+ $("cartSubtotal").textContent=currency==="NGN"?new Intl.NumberFormat("en-NG",{style:"currency",currency:"NGN",maximumFractionDigits:0}).format(total):new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(total);
+}
+function openCart(){updateCart();$("overlay").classList.add("show");$("cartDrawer").classList.add("open");$("cartDrawer").setAttribute("aria-hidden","false");document.body.classList.add("no-scroll")}
+function closeLayers(){$("overlay").classList.remove("show");$("cartDrawer").classList.remove("open");$("cartDrawer").setAttribute("aria-hidden","true");$("productModal").classList.remove("show");document.body.classList.remove("no-scroll")}
+function addToCart(id,size){let existing=cart.find(x=>x.id===id&&x.size===size);if(existing)existing.qty++;else cart.push({id,size,qty:1});save();updateCart();toast("ADDED TO YOUR BAG.");}
+function openProduct(id){let p=products.find(p=>p.id===id);selectedProduct=p;selectedSize=null;$("modalContent").innerHTML=`<div class="modal-product"><img src="${p.image}" alt="${p.name}"><div><p class="eyebrow">${p.brand} / VEXORA SELECTION</p><h2>${p.name}</h2><p>${p.desc}</p><div class="modal-price">${money(p)}</div><div class="size-label">SELECT SIZE (UK)</div><div class="size-options">${[6,7,8,9,10,11,12].map(s=>`<button data-size="${s}">${s}</button>`).join("")}</div><button class="btn btn-lime" id="modalAdd" style="width:100%">ADD TO BAG ↗</button><p style="font-size:9px;margin-top:14px">SAMPLE PRODUCT LISTING · CHECK AVAILABILITY BEFORE PURCHASE</p></div></div>`;
+ $("overlay").classList.add("show");$("productModal").classList.add("show");document.body.classList.add("no-scroll");}
+$("productGrid").addEventListener("click",e=>{let wish=e.target.closest("[data-wish]");if(wish){let id=+wish.dataset.wish;wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];save();renderProducts();toast(wishlist.includes(id)?"SAVED TO WISHLIST.":"REMOVED FROM WISHLIST.");return}let quick=e.target.closest("[data-quick]");if(quick){openProduct(+quick.dataset.quick);return}let card=e.target.closest(".product-card");if(card)openProduct(+card.dataset.id)});
+$("modalContent").addEventListener("click",e=>{let b=e.target.closest("[data-size]");if(b){selectedSize=+b.dataset.size;document.querySelectorAll(".size-options button").forEach(x=>x.classList.toggle("selected",x===b));}});
+$("modalContent").addEventListener("click",e=>{if(e.target.id==="modalAdd"){if(!selectedSize){toast("PLEASE SELECT A SIZE FIRST.");return}addToCart(selectedProduct.id,selectedSize);closeLayers();}});
+$("filters").addEventListener("click",e=>{let b=e.target.closest("[data-category]");if(!b)return;activeCategory=b.dataset.category;document.querySelectorAll(".filter-chip").forEach(x=>x.classList.toggle("active",x===b));renderProducts()});
+$("searchInput").addEventListener("input",renderProducts);$("searchOpen").onclick=()=>{$("searchInput").focus();$("shop").scrollIntoView({behavior:"smooth"})};$("sortSelect").onchange=renderProducts;
+$("currencyToggle").onclick=()=>{currency=currency==="NGN"?"USD":"NGN";$("currencyToggle").textContent=currency==="NGN"?"₦ / $":"$ / ₦";renderProducts();updateCart();toast(`PRICES DISPLAYED IN ${currency==="NGN"?"NAIRA":"US DOLLARS"}.`);};
+$("cartOpen").onclick=openCart;$("cartClose").onclick=closeLayers;$("overlay").onclick=closeLayers;$("modalClose").onclick=closeLayers;
+$("cartItems").addEventListener("click",e=>{let q=e.target.closest("[data-qty]");if(q){let [id,size,delta]=q.dataset.qty.split("|");let item=cart.find(x=>x.id===+id&&x.size===size);item.qty+=+delta;if(item.qty<=0)cart=cart.filter(x=>x!==item);save();updateCart();}let r=e.target.closest("[data-remove]");if(r){let [id,size]=r.dataset.remove.split("|");cart=cart.filter(x=>!(x.id===+id&&x.size===size));save();updateCart();toast("ITEM REMOVED.");}});
+$("continueShopping").onclick=()=>{closeLayers();$("shop").scrollIntoView({behavior:"smooth"})};
+$("checkoutBtn").onclick=()=>toast("CHECKOUT DEMO ONLY — PAYMENT IS NOT ENABLED.");
+$("showAll").onclick=()=>{activeCategory="All";$("searchInput").value="";document.querySelectorAll(".filter-chip").forEach(x=>x.classList.toggle("active",x.dataset.category==="All"));renderProducts();toast("SHOWING ALL SNEAKERS.");};
+$("menuToggle").onclick=()=>$("mobileMenu").classList.toggle("open");$("mobileMenu").querySelectorAll("a").forEach(a=>a.onclick=()=>$("mobileMenu").classList.remove("open"));
+$("newsletterForm").onsubmit=e=>{e.preventDefault();$("newsletterMessage").textContent="YOU'RE ON THE LIST. THANK YOU."; $("newsletterEmail").value="";toast("THANKS FOR JOINING VEXORA.");};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLayers()});
+renderProducts();updateCart();
