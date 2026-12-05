@@ -1,107 +1,120 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090a09">
-  <title>VEXORA — Step Beyond Ordinary</title>
-  <meta name="description" content="Discover premium sneakers at VEXORA. Find your next pair and step beyond ordinary.">
-  <link rel="preconnect" href="https://images.unsplash.com">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2">
-  <link rel="stylesheet" href="fx.css?v=2">
-</head>
-<body>
-  <div class="announcement">COMPLIMENTARY DELIVERY ON ORDERS OVER ₦150,000 <span>✦</span> WORLDWIDE STYLE, LOCAL ENERGY</div>
-  <header class="header">
-    <a class="logo" href="#" aria-label="VEXORA home">VEXORA<span>®</span></a>
-    <nav class="desktop-nav" aria-label="Main navigation">
-      <a href="#shop">SHOP</a><a href="#collections">COLLECTIONS</a><a href="#story">OUR STORY</a>
-    </nav>
-    <div class="header-actions">
-      <button class="icon-btn currency-btn" id="currencyToggle" aria-label="Switch currency">₦ / $</button>
-      <button class="icon-btn" id="searchOpen" aria-label="Search">⌕</button>
-      <button class="icon-btn bag-button" id="cartOpen" aria-label="Open shopping bag">BAG <span id="cartCount">0</span></button>
-      <button class="menu-btn" id="menuToggle" aria-label="Toggle menu">☰</button>
-    </div>
-  </header>
-  <div class="mobile-menu" id="mobileMenu"><a href="#shop">Shop</a><a href="#collections">Collections</a><a href="#story">Our story</a></div>
-
-  <main>
-    <section class="hero">
-      <div class="hero-bg" id="heroBg" aria-hidden="true"><div class="bg-blob blob-a"></div><div class="bg-blob blob-b"></div><div class="bg-blob blob-c"></div><div class="bg-beam"></div><div class="bg-floor"></div><canvas id="heroFx"></canvas><div class="bg-grain"></div><div class="bg-vignette"></div></div>
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="live-dot"></span> THE NEW STANDARD OF STREET CULTURE</p>
-        <h1>FIND YOUR<br><em>FORWARD.</em></h1>
-        <p class="hero-desc">Not just a pair. A point of view. Discover sneakers made to move with you, wherever you're headed.</p>
-        <div class="hero-buttons"><a class="btn btn-lime" href="#shop">EXPLORE THE DROP <span>↗</span></a><a class="text-link" href="#collections">DISCOVER VEXORA <span>→</span></a></div>
-        <div class="hero-foot"><span>01 / 03</span><span class="hero-line"></span><span>CURATED FOR THE CULTURE</span></div>
-      </div>
-      <div class="hero-visual">
-        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
-        <div class="hero-label">VXR / 001<br><small>THE EVERYDAY ICON</small></div>
-        <div class="shoe-stage" id="shoeStage"><div class="shoe-shadow"></div><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1200&q=90" alt="Red performance sneaker in dramatic studio lighting" class="hero-shoe" fetchpriority="high"><button class="hero-price" id="heroPrice" type="button" aria-label="View featured sneaker"><small>FEATURED · BEST SELLER</small><b id="heroPriceName">NIKE AIR MAX PULSE</b><strong id="heroPriceValue">₦145,000</strong><span>VIEW &amp; ADD TO BAG ↗</span></button></div>
-        <div class="hero-stamp">MOVE<br>DIFFERENT.</div>
-        <div class="hero-side-note">DESIGNED TO STAND OUT — BUILT TO MOVE</div>
-      </div>
-      <div class="hero-bottom"><span>SCROLL TO EXPLORE</span><span>↓</span><span>LAGOS · EVERYWHERE</span></div>
-    </section>
-
-    <section class="ticker" aria-label="Brand statement"><div>MOVE WITH INTENT <b>✳</b> OWN YOUR PACE <b>✳</b> STEP BEYOND ORDINARY <b>✳</b> MOVE WITH INTENT <b>✳</b> OWN YOUR PACE <b>✳</b> STEP BEYOND ORDINARY <b>✳</b></div></section>
-
-    <section class="section shop-section" id="shop">
-      <div class="section-head">
-        <div><p class="eyebrow">THE VEXORA SELECTION</p><h2>THE LATEST <em>ROTATION.</em></h2></div>
-        <a class="text-link desktop-only" href="#shop">VIEW ALL SNEAKERS ↗</a>
-      </div>
-      <div class="shop-tools">
-        <div class="filters" id="filters">
-          <button class="filter-chip active" data-category="All">ALL PAIRS <span>08</span></button>
-          <button class="filter-chip" data-category="Lifestyle">LIFESTYLE</button>
-          <button class="filter-chip" data-category="Running">RUNNING</button>
-          <button class="filter-chip" data-category="Basketball">BASKETBALL</button>
-        </div>
-        <div class="shop-controls"><label class="search-field"><span>⌕</span><input id="searchInput" type="search" placeholder="Find your pair..." aria-label="Search sneakers"></label><select id="sortSelect" aria-label="Sort products"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name: A–Z</option></select></div>
-      </div>
-      <div class="product-grid" id="productGrid"></div>
-      <div class="center-action"><button class="btn btn-outline" id="showAll">EXPLORE THE COLLECTION <span>↗</span></button></div>
-    </section>
-
-    <section class="feature-band" id="collections">
-      <div class="feature-image"><img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=1200&q=85" alt="Classic white sneaker close-up"></div>
-      <div class="feature-copy"><p class="eyebrow">CURATED, NEVER ORDINARY</p><h2>YOUR NEXT<br>FAVOURITE<br><em>STARTS HERE.</em></h2><p>From everyday essentials to statement silhouettes, find the pair that feels like you.</p><a class="btn btn-lime" href="#shop">SHOP THE EDIT <span>↗</span></a><span class="feature-index">VXR / EDIT 001</span></div>
-    </section>
-
-    <section class="values" id="story">
-      <div class="section-head"><div><p class="eyebrow">THE VEXORA STANDARD</p><h2>MORE THAN <em>FOOTWEAR.</em></h2></div><p class="values-intro">Good style gets noticed. Great style moves with purpose. We bring together standout pairs for people who write their own direction.</p></div>
-      <div class="value-grid">
-        <article><span class="value-num">01</span><div class="value-icon">✳</div><h3>CURATED SELECTION</h3><p>Considered silhouettes and versatile colourways, selected for your rotation.</p></article>
-        <article><span class="value-num">02</span><div class="value-icon">↗</div><h3>BUILT AROUND YOU</h3><p>Easy discovery, clear product details and a shopping experience that gets out of your way.</p></article>
-        <article><span class="value-num">03</span><div class="value-icon">◈</div><h3>STYLE WITHOUT BORDERS</h3><p>Explore prices in naira or dollars and discover your next pair from anywhere.</p></article>
-      </div>
-    </section>
-
-    <section class="newsletter">
-      <p class="eyebrow">GET FIRST ACCESS</p><h2>DON'T MISS<br><em>THE NEXT DROP.</em></h2><p>New releases, fresh rotations and VEXORA updates. Straight to your inbox.</p>
-      <form id="newsletterForm"><input type="email" id="newsletterEmail" placeholder="Your email address" required><button type="submit">JOIN THE LIST ↗</button></form><small id="newsletterMessage">NO SPAM. JUST GOOD SNEAKERS.</small>
-    </section>
-  </main>
-
-  <footer class="footer"><div class="footer-top"><a class="logo" href="#">VEXORA<span>®</span></a><p>STEP BEYOND ORDINARY.</p><a href="#" class="back-top">BACK TO TOP ↑</a></div><div class="footer-bottom"><span>© 2026 VEXORA. DEMO STORE.</span><span>BUILT FOR THE NEXT MOVE.</span><span><a href="#story">ABOUT</a> &nbsp; <a href="mailto:hello@vexora.example">CONTACT</a></span></div></footer>
-
-  <div class="overlay" id="overlay"></div>
-  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag" aria-hidden="true">
-    <div class="drawer-head"><div><p class="eyebrow">YOUR SELECTION</p><h2>THE BAG <span id="drawerCount">(0)</span></h2></div><button class="close-btn" id="cartClose" aria-label="Close bag">×</button></div>
-    <div class="cart-items" id="cartItems"></div>
-    <div class="cart-empty" id="cartEmpty"><span>◌</span><h3>YOUR BAG IS WAITING.</h3><p>Find a pair that moves you.</p><button class="btn btn-lime" id="continueShopping">EXPLORE SNEAKERS ↗</button></div>
-    <div class="cart-summary" id="cartSummary"><div><span>SUBTOTAL</span><strong id="cartSubtotal">₦0</strong></div><small>Shipping and taxes calculated at checkout.</small><button class="btn btn-lime full-btn" id="checkoutBtn">CONTINUE TO CHECKOUT ↗</button><p class="demo-note">DEMO CHECKOUT — NO PAYMENT WILL BE TAKEN.</p></div>
-  </aside>
-
-  <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-label="Product details"><button class="close-btn modal-close" id="modalClose" aria-label="Close product details">×</button><div id="modalContent"></div></div>
-  <div class="toast" id="toast" role="status"></div>
-  <script src="app.js?v=2"></script>
-  <script src="fx.js?v=2"></script>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VEXORA — Find Your Forward</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}:root{--bg:#08090a;--lime:#c6f36a;--mut:#8f958b;--line:#242823;--d:'Space Grotesk',sans-serif}
+html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#f2f3ee;font:14px 'DM Sans',sans-serif;-webkit-font-smoothing:antialiased}button{font:inherit;cursor:pointer;color:inherit}
+.ann{background:var(--lime);color:#10130b;text-align:center;font:700 10px var(--d);letter-spacing:1.5px;padding:9px}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 6%;height:68px;background:#08090acc;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font:700 26px var(--d);letter-spacing:-1.5px}.logo i{color:var(--lime);font-style:normal}nav{display:flex;gap:30px}nav a,.hb button{font:700 10px var(--d);letter-spacing:1.4px;color:#cfd3c8;text-decoration:none;background:none;border:0}nav a:hover,.hb button:hover{color:var(--lime)}.hb{display:flex;gap:18px;align-items:center}.hb b{background:var(--lime);color:#111;border-radius:50%;padding:2px 6px;margin-left:4px}
+.hero{position:relative;min-height:calc(100vh - 100px);min-height:640px;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;padding:40px 7%;overflow:hidden;isolation:isolate}
+.bg{position:absolute;inset:-5%;z-index:-1;background:radial-gradient(circle at 72% 45%,#243a1d 0,#0b0d0a 55%)}
+.bg:before,.bg:after{content:"";position:absolute;width:45vw;height:45vw;border-radius:50%;filter:blur(80px);animation:dr 16s ease-in-out infinite alternate}
+.bg:before{right:5%;top:5%;background:#c6f36a30}.bg:after{right:30%;bottom:-15%;background:#ff3b2f28;animation-duration:22s}
+@keyframes dr{to{transform:translate(-60px,50px) scale(1.2)}}
+.floor{position:absolute;left:-30%;right:-30%;bottom:-3%;height:50%;transform:perspective(500px) rotateX(63deg);transform-origin:bottom;background:linear-gradient(#c6f36a2c 1px,transparent 1px),linear-gradient(90deg,#c6f36a2c 1px,transparent 1px);background-size:60px 60px;animation:fl 3s linear infinite;-webkit-mask-image:linear-gradient(to top,#000,transparent 85%);mask-image:linear-gradient(to top,#000,transparent 85%)}
+@keyframes fl{to{background-position:0 60px}}canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.eb{font:700 10px var(--d);letter-spacing:2px;color:var(--lime);margin:0 0 18px}h1{font:700 clamp(54px,7.5vw,112px)/.9 var(--d);letter-spacing:-6px;margin:0 0 24px}h1 em{color:var(--lime);font-style:normal}
+.hero p.d{max-width:400px;color:#a6aba1;line-height:1.8}.btn{display:inline-block;margin-top:26px;padding:17px 26px;background:var(--lime);color:#10150a;border:0;font:700 10px var(--d);letter-spacing:1.4px;box-shadow:0 4px 0 #86ad43,0 16px 28px -12px #c6f36a88;transition:.2s;text-decoration:none}.btn:hover{transform:translateY(-3px)}.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #86ad43}
+.stats{display:flex;gap:34px;margin-top:44px}.stats b{display:block;font:700 28px var(--d)}.stats span{font-size:9px;letter-spacing:1.4px;color:var(--mut)}
+.stage{perspective:1100px;position:relative;display:grid;place-items:center;min-height:430px}.tilt{width:100%;transform-style:preserve-3d;position:relative}
+#hs{width:96%;transition:opacity .5s,filter .5s;animation:fl2 6s ease-in-out infinite;filter:drop-shadow(0 40px 30px #000a) drop-shadow(0 0 50px #c6f36a22)}#hs.out{opacity:0;filter:blur(8px)}
+@keyframes fl2{50%{transform:translateY(-18px) rotate(1.5deg)}}
+.ring{position:absolute;border:1px solid #c6f36a22;border-radius:50%;width:470px;height:470px;left:50%;top:50%;margin:-235px;animation:sp 40s linear infinite}.ring:after{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 14px var(--lime)}@keyframes sp{to{transform:rotate(360deg)}}
+.pc{position:absolute;left:0;bottom:4%;text-align:left;padding:15px 19px;border:1px solid #c6f36a55;border-radius:14px;background:linear-gradient(135deg,#ffffff22,#ffffff08);backdrop-filter:blur(14px);box-shadow:0 24px 44px -10px #000c,inset 0 1px 0 #ffffff33;transform:translateZ(100px)}
+.pc small{display:block;font:700 8px var(--d);letter-spacing:1.6px;color:var(--lime)}.pc b{display:block;font:700 14px var(--d);margin-top:6px}.pc strong{display:block;font:700 28px var(--d);letter-spacing:-1px;margin-top:4px}
+.tick{background:var(--lime);color:#10150a;font:700 11px var(--d);letter-spacing:2px;overflow:hidden;white-space:nowrap;padding:13px 0}.tick div{display:inline-block;animation:mq 30s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:90px 6%}h2{font:700 clamp(36px,5vw,62px)/1 var(--d);letter-spacing:-3px;margin:0 0 30px}h2 em{color:var(--lime);font-style:normal}
+.tools{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:28px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:none;border:1px solid #30362e;padding:10px 14px;font:700 9px var(--d);letter-spacing:1px;color:#9aa195}.chip.on,.chip:hover{background:var(--lime);border-color:var(--lime);color:#111}
+.tools input,.tools select{background:#11140f;border:1px solid #30362e;color:#fff;padding:10px 12px;font:inherit;font-size:12px;outline:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:30px 18px;perspective:1500px}
+.card{cursor:pointer;content-visibility:auto;contain-intrinsic-size:380px;transform-style:preserve-3d;transform:rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .35s cubic-bezier(.2,.7,.2,1)}.card.t{transition:transform .08s linear}
+.pic{position:relative;aspect-ratio:1/.92;background:radial-gradient(circle at 50% 60%,#232a20,#12150f 70%);overflow:hidden;display:grid;place-items:center;box-shadow:0 20px 40px -22px #000}
+.pic:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:.3s;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),#ffffff2c,transparent 55%)}.card:hover .pic:after{opacity:1}
+.pic svg{width:92%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}.card:hover .pic svg{transform:scale(1.1) rotate(-4deg) translateY(-4px)}
+.tag{position:absolute;top:12px;left:12px;background:var(--lime);color:#111;font:700 8px var(--d);letter-spacing:1px;padding:6px 8px}
+.w{position:absolute;right:11px;top:9px;width:32px;height:32px;border-radius:50%;border:1px solid #fff4;background:#0008;color:#fff;font-size:15px}.w.on{color:var(--lime);border-color:var(--lime)}
+.qa{position:absolute;bottom:0;left:0;right:0;background:var(--lime);color:#111;border:0;padding:12px;font:700 9px var(--d);letter-spacing:1.2px;transform:translateY(100%);transition:.25s}.card:hover .qa{transform:none}
+.inf{padding:14px 2px;transform-style:preserve-3d}.inf small{font:700 8px var(--d);letter-spacing:1.5px;color:var(--lime)}.inf h3{font:600 15px var(--d);margin:6px 0}
+.row{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:11px}.price{padding:6px 10px;border-radius:6px;color:#10140b;font:700 11px var(--d);background:linear-gradient(#dcff94,#b7ea5b);box-shadow:0 2px 0 #7fa83a,0 8px 16px -6px #c6f36a66;transform:translateZ(18px);transition:.3s}.card:hover .price{transform:translateZ(34px) translateY(-2px)}
+.ov{position:fixed;inset:0;background:#000a;z-index:40;opacity:0;visibility:hidden;transition:.25s}.ov.s{opacity:1;visibility:visible}
+.dr{position:fixed;z-index:41;right:0;top:0;bottom:0;width:min(450px,100%);background:#0f110e;padding:26px;display:flex;flex-direction:column;transform:translateX(100%);transition:.3s}.dr.s{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.dh h3{font:700 24px var(--d);margin:0}.x{background:none;border:0;font-size:28px}
+#ci{flex:1;overflow:auto}.cr{display:grid;grid-template-columns:84px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}.cr .th{background:#1a1e17;display:grid;place-items:center;height:70px}.cr h4{margin:0 0 4px;font:600 13px var(--d)}.cr small{color:var(--mut)}
+.q{display:flex;gap:10px;align-items:center;margin-top:8px}.q button{width:24px;height:24px;background:#252b21;border:0}.rm{background:none;border:0;color:var(--mut);text-decoration:underline;font-size:10px}
+.md{position:fixed;z-index:42;left:50%;top:50%;transform:translate(-50%,-46%);width:min(840px,calc(100% - 24px));max-height:92vh;overflow:auto;background:#10130f;border:1px solid #343c2e;padding:28px;opacity:0;visibility:hidden;transition:.25s}.md.s{opacity:1;visibility:visible;transform:translate(-50%,-50%)}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center;perspective:1000px}.mg .pic{aspect-ratio:1/.85}.mg h2{font-size:34px;letter-spacing:-1.5px;margin:6px 0}.mg p{color:#9ba196;line-height:1.7;font-size:12px}
+.sz{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 22px}.sz button{width:42px;height:36px;background:#1f241c;border:1px solid #3c4535;font-size:11px}.sz .on{background:var(--lime);color:#111;border-color:var(--lime)}
+.big{font:700 24px var(--d);margin:12px 0}.toast{position:fixed;left:50%;bottom:24px;z-index:60;transform:translate(-50%,20px);background:var(--lime);color:#10140b;padding:13px 20px;font:700 11px var(--d);opacity:0;visibility:hidden;transition:.25s}.toast.s{opacity:1;visibility:visible;transform:translate(-50%,0)}
+footer{padding:36px 6%;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:#737a6f;font-size:10px;letter-spacing:1.2px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:44px 6% 70px}h1{letter-spacing:-3px}nav{display:none}.stage{min-height:300px}.ring{width:300px;height:300px;margin:-150px}.pc{padding:10px 13px}.pc strong{font-size:20px}.mg{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr);gap:22px 10px}.qa{transform:none}.hero{min-height:auto}}
+@media(hover:none){.card{transform:none!important}.qa{transform:none}.price{transform:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<div class="ann">FREE DELIVERY OVER ₦150,000 &nbsp;✦&nbsp; 50 PAIRS IN THE ROTATION</div>
+<header><div class="logo">VEXORA<i>.</i></div><nav><a href="#shop">SHOP</a><a href="#shop" id="nSaved">SAVED</a></nav><div class="hb"><button id="cur">₦ / $</button><button id="bagB">BAG<b id="cc">0</b></button></div></header>
+<div class="hero"><div class="bg"></div><div class="floor"></div><canvas id="fx"></canvas>
+<div><p class="eb">● THE NEW STANDARD OF STREET CULTURE</p><h1>FIND<br>YOUR<br><em>FORWARD.</em></h1><p class="d">Fifty pairs. Five silhouettes. Ten colourways. Designed to move with you, wherever you're headed.</p><a href="#shop" class="btn">EXPLORE THE DROP ↗</a><div class="stats"><div><b>50</b><span>PAIRS</span></div><div><b>5</b><span>SILHOUETTES</span></div><div><b>10</b><span>COLOURWAYS</span></div></div></div>
+<div class="stage"><div class="ring"></div><div class="tilt" id="tl"><div id="hs"></div><div class="pc" id="pc" style="cursor:pointer"><small>NOW SHOWING</small><b id="pn"></b><strong id="pp"></strong></div></div></div></div>
+<div class="tick"><div id="tk"></div></div>
+<section id="shop"><p class="eb">THE VEXORA SELECTION</p><h2>THE FULL <em>ROTATION.</em></h2>
+<div class="tools"><div class="chips" id="chips"></div><div style="display:flex;gap:8px"><input id="q" placeholder="Find your pair…"><select id="so"><option value="f">Featured</option><option value="a">Price: low → high</option><option value="d">Price: high → low</option><option value="n">Name A–Z</option></select></div></div>
+<div class="grid" id="g"></div></section>
+<footer><span>© 2026 VEXORA — LAGOS / EVERYWHERE</span><a href="#" style="color:var(--lime);text-decoration:none">BACK TO TOP ↑</a></footer>
+<div class="ov" id="ov"></div>
+<aside class="dr" id="dr"><div class="dh"><h3>YOUR BAG</h3><button class="x" data-x>×</button></div><div id="ci"></div><div id="cs"></div></aside>
+<div class="md" id="md"></div><div class="toast" id="ts"></div>
+<script>
+const $=s=>document.querySelector(s);
+const M=[["Pulse","Running",145e3],["Apex","Basketball",285e3],["Titan","Lifestyle",195e3],["Court","Lifestyle",125e3],["Trail","Trail",175e3]];
+const C=[["Volt","#1a1d18","#c6f36a","#f2f4ea"],["Midnight","#101a3a","#5b8cff","#e8ebf5"],["Sunset","#ff6a3d","#ffd23f","#fff1e0"],["Ghost","#e9eaee","#9aa0ad","#ffffff"],["Crimson","#b3122b","#161616","#f4f4f4"],["Ocean","#0e7c86","#8ff0ff","#eafcff"],["Jade","#0f6b46","#d8ff9a","#f1fff3"],["Gold","#2a2116","#f2b632","#f6ead0"],["Violet","#5b2bd6","#ff7ae0","#efe9ff"],["Concrete","#6b6f73","#ff4d2e","#d9dbdc"]];
+const P=Array.from({length:50},(_,i)=>{const m=i%5,c=(i/5)|0,n=M[m][0],p=M[m][2]+c*2500;return{id:i+1,m,c,name:`${n} ${C[c][0]}`,cat:M[m][1],cw:C[c][0],ngn:p,usd:Math.round(p/1550),tag:i%11==0?"BEST SELLER":i%7==0?"LIMITED":i%4==0?"NEW":""}});
+let gid=0;const sh=(h,a)=>{const n=parseInt(h.slice(1),16),f=x=>Math.max(0,Math.min(255,x+a))|0;return"#"+((1<<24)|(f(n>>16)<<16)|(f(n>>8&255)<<8)|f(n&255)).toString(16).slice(1)};
+function shoe(p){const g="g"+gid++,[,up,ac,so]=C[p.c],t=[18,16,30,13,24][p.m],h=[0,42,8,0,12][p.m],s=140-t,k=60-h,u=`M34 ${s}C30 ${s-30} 30 ${k+10} 44 ${k}L98 ${k+6}C112 ${k+24} 140 ${k+28} 172 ${s-52}C214 ${s-50} 266 ${s-40} 282 ${s-22}L282 ${s}Z`;
+let l="";for(let i=0;i<4;i++){const x=112+i*17,y=k+14+i*7;l+=`<path d="M${x} ${y}l14 -9" stroke="#fff" stroke-opacity=".9" stroke-width="3" stroke-linecap="round"/>`}
+const lug=p.m==4?`<path d="M30 140h250" stroke="#000" stroke-width="5" stroke-dasharray="6 5" opacity=".55"/>`:"";
+return`<svg viewBox="0 0 300 160" role="img" aria-label="${p.name}"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient></defs>
+<ellipse cx="155" cy="147" rx="125" ry="7" fill="#000" opacity=".55"/><path d="${u}" fill="${up}"/><path d="M96 ${k+4}L116 ${k-10-h*.15}L140 ${k+10}Z" fill="${sh(up,28)}"/>
+<path d="M214 ${s-47}C252 ${s-42} 276 ${s-32} 282 ${s-22}V${s}H240C242 ${s-20} 234 ${s-36} 214 ${s-47}Z" fill="${sh(up,-32)}"/><path d="M58 ${s-6}Q130 ${s-54} 234 ${s-46}Q150 ${s-22} 58 ${s-6}Z" fill="${ac}"/><path d="M34 ${s-3}C31 ${s-24} 31 ${s-34} 37 ${s-41}L58 ${s-36}L60 ${s-3}Z" fill="${ac}" opacity=".9"/>${l}
+<path d="${u}" fill="url(#${g})"/><path d="M24 ${s}H286V${s+t*.4}Q286 140 268 140H44Q26 140 24 ${140-t*.3}Z" fill="${so}"/><path d="M24 ${s+t*.5}H286" stroke="${ac}" stroke-width="2.5" opacity=".85"/><path d="M24 ${s}H286V${s+t}H24Z" fill="url(#${g})" opacity=".5"/>${lug}<ellipse cx="236" cy="${s-30}" rx="22" ry="5" fill="#fff" opacity=".18" transform="rotate(-18 236 ${s-30})"/></svg>`}
+let cur=localStorage.vxc||"NGN",cart=JSON.parse(localStorage.vxk||"[]"),wish=JSON.parse(localStorage.vxw||"[]"),cat="All",saved=false,sel=0;
+const money=p=>cur=="NGN"?"₦"+p.ngn.toLocaleString("en-NG"):"$"+p.usd.toLocaleString("en-US");
+const save=()=>{localStorage.vxc=cur;localStorage.vxk=JSON.stringify(cart);localStorage.vxw=JSON.stringify(wish)};
+function toast(m){const t=$("#ts");t.textContent=m;t.classList.add("s");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("s"),2000)}
+function chips(){$("#chips").innerHTML=["All","Running","Basketball","Lifestyle","Trail","Saved"].map(c=>`<button class="chip ${(c=="Saved"?saved:!saved&&c==cat)?"on":""}" data-c="${c}">${c.toUpperCase()}${c=="Saved"?" ("+wish.length+")":""}</button>`).join("")}
+function render(){chips();const q=$("#q").value.toLowerCase().trim();let l=P.filter(p=>(saved?wish.includes(p.id):cat=="All"||p.cat==cat)&&(p.name+p.cat).toLowerCase().includes(q));const s=$("#so").value;
+if(s=="a")l.sort((a,b)=>a.ngn-b.ngn);if(s=="d")l.sort((a,b)=>b.ngn-a.ngn);if(s=="n")l.sort((a,b)=>a.name.localeCompare(b.name));
+$("#g").innerHTML=l.length?l.map(p=>`<article class="card" data-id="${p.id}"><div class="pic">${shoe(p)}${p.tag?`<span class="tag">${p.tag}</span>`:""}<button class="w ${wish.includes(p.id)?"on":""}" data-w="${p.id}" aria-label="Save">${wish.includes(p.id)?"♥":"♡"}</button><button class="qa">SELECT SIZE +</button></div><div class="inf"><small>${p.cat.toUpperCase()}</small><h3>${p.name}</h3><div class="row"><span>${p.cw}</span><b class="price">${money(p)}</b></div></div></article>`).join(""):`<p style="grid-column:1/-1;text-align:center;color:var(--mut);padding:60px">${saved?"No saved pairs yet — tap ♡ on any shoe.":"No pairs match."}</p>`;hero()}
+function cartUI(){const n=cart.reduce((a,x)=>a+x.qty,0);$("#cc").textContent=n;let tot={ngn:0,usd:0};
+$("#ci").innerHTML=cart.length?cart.map(x=>{const p=P[x.id-1];tot.ngn+=p.ngn*x.qty;tot.usd+=p.usd*x.qty;return`<div class="cr"><div class="th">${shoe(p)}</div><div><h4>${p.name}</h4><small>UK ${x.size}</small><div class="q"><button data-q="-1" data-id="${x.id}" data-s="${x.size}">−</button>${x.qty}<button data-q="1" data-id="${x.id}" data-s="${x.size}">+</button></div></div><div><b>${money({ngn:p.ngn*x.qty,usd:p.usd*x.qty})}</b><br><button class="rm" data-r data-id="${x.id}" data-s="${x.size}">Remove</button></div></div>`}).join(""):`<p style="text-align:center;color:var(--mut);margin-top:90px">Your bag is empty.</p>`;
+$("#cs").innerHTML=cart.length?`<div style="display:flex;justify-content:space-between;padding:18px 0"><span>SUBTOTAL</span><b style="font:700 20px var(--d)">${money(tot)}</b></div><button class="btn" style="width:100%;margin:0" id="co">ORDER ON WHATSAPP ↗</button>`:"";save()}
+const WA="";/* put your number here, e.g. "2348012345678" */
+function open(id){const p=P[id-1];sel=0;$("#md").innerHTML=`<button class="x" data-x style="position:absolute;right:14px;top:6px">×</button><div class="mg"><div class="pic" id="mp">${shoe(p)}</div><div><p class="eb">${p.cat.toUpperCase()} · ${p.cw.toUpperCase()}</p><h2>${p.name}</h2><p>Hand-finished ${p.cw.toLowerCase()} colourway with cushioned midsole, breathable upper and all-day comfort.</p><div class="big">${money(p)}</div><p style="font:700 9px var(--d);letter-spacing:1px">SELECT SIZE (UK)</p><div class="sz">${[6,7,8,9,10,11,12].map(s=>`<button data-sz="${s}">${s}</button>`).join("")}</div><button class="btn" style="width:100%;margin:0" data-add="${id}">ADD TO BAG ↗</button></div></div>`;show("md",1)}
+function show(w,on){["md","dr"].forEach(i=>$("#"+i).classList.toggle("s",on&&i==w));$("#ov").classList.toggle("s",on)}
+document.addEventListener("click",e=>{const t=e.target,d=t.dataset;
+if(d.x!==undefined||t.id=="ov")return show("",0);if(d.c){saved=d.c=="Saved";if(!saved)cat=d.c;return render()}
+if(d.w){const i=+d.w;wish=wish.includes(i)?wish.filter(x=>x!=i):[...wish,i];save();toast(wish.includes(i)?"Saved ♥":"Removed");return render()}
+if(d.sz){sel=+d.sz;document.querySelectorAll(".sz button").forEach(b=>b.classList.toggle("on",b==t));return}
+if(d.add){if(!sel)return toast("Pick a size first");const id=+d.add,f=cart.find(x=>x.id==id&&x.size==sel);f?f.qty++:cart.push({id,size:sel,qty:1});cartUI();show("dr",1);return toast("Added to bag")}
+if(d.q){const f=cart.find(x=>x.id==+d.id&&x.size==+d.s);if(f){f.qty+=+d.q;if(f.qty<1)cart=cart.filter(x=>x!=f)}return cartUI()}
+if(d.r!==undefined){cart=cart.filter(x=>!(x.id==+d.id&&x.size==+d.s));return cartUI()}
+if(t.id=="co"){const m=cart.map(x=>`${x.qty}x ${P[x.id-1].name} (UK ${x.size})`).join("%0A");return window.open(`https://wa.me/${WA}?text=${encodeURIComponent("Hello VEXORA, I'd like to order:\n")}${m}`,"_blank")}
+if(t.closest("#pc"))return open(hi+1);const c=t.closest(".card");if(c)open(+c.dataset.id)});
+$("#bagB").onclick=()=>show("dr",1);$("#nSaved").onclick=()=>{saved=true;render()};$("#cur").onclick=()=>{cur=cur=="NGN"?"USD":"NGN";save();render();cartUI();toast("Currency: "+(cur=="NGN"?"Naira ₦":"Dollars $"))};
+$("#q").oninput=render;$("#so").onchange=render;
+let hi=0;function hero(){const p=P[hi];$("#pn").textContent=p.name;$("#pp").textContent=money(p)}
+function cycle(){const h=$("#hs");h.classList.add("out");setTimeout(()=>{hi=(hi+7)%50;h.innerHTML=shoe(P[hi]);hero();h.classList.remove("out")},500)}
+$("#hs").innerHTML=shoe(P[0]);setInterval(cycle,4500);
+$("#tk").innerHTML=Array(2).fill("WITH INTENT ✦ OWN YOUR PACE ✦ STEP BEYOND ORDINARY ✦ MOVE DIFFERENT ✦ 50 PAIRS ✦ ").join("").repeat(3);
+/* 3D tilt */
+const fine=matchMedia("(hover:hover) and (pointer:fine)").matches,rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+if(fine&&!rm){const H=$(".hero");let tx=0,ty=0,gx=0,gy=0,lm=0;H.onpointermove=e=>{const r=H.getBoundingClientRect();gx=((e.clientX-r.left)/r.width-.5)*2;gy=((e.clientY-r.top)/r.height-.5)*2;lm=1};
+document.addEventListener("pointermove",e=>{const c=e.target.closest(".card,#mp");if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,m=c.id=="mp"?8:9;c.classList.add("t");c.style.setProperty("--ry",(x-.5)*2*m+"deg");c.style.setProperty("--rx",(.5-y)*2*m+"deg");c.style.setProperty("--mx",x*100+"%");c.style.setProperty("--my",y*100+"%");if(c.id=="mp")c.style.transform=`rotateX(${(.5-y)*16}deg) rotateY(${(x-.5)*16}deg)`});
+document.addEventListener("pointerout",e=>{const c=e.target.closest(".card,#mp");if(c&&!c.contains(e.relatedTarget)){c.classList.remove("t");c.style.setProperty("--rx","0");c.style.setProperty("--ry","0");if(c.id=="mp")c.style.transform=""}});
+(function f(t){tx+=((lm?gx:Math.sin(t/2600)*.5)-tx)*.07;ty+=((lm?gy:Math.cos(t/3300)*.3)-ty)*.07;$("#tl").style.transform=`rotateX(${-ty*9}deg) rotateY(${tx*14}deg)`;requestAnimationFrame(f)})(0)}
+/* particles */
+(function(){const c=$("#fx"),x=c.getContext("2d");let W,H,ps=[],vis=1;const R=()=>{c.width=W=c.clientWidth;c.height=H=c.clientHeight;ps=Array.from({length:Math.min(80,W*H/14000|0)},()=>({x:Math.random()*W,y:Math.random()*H,z:Math.random(),w:Math.random()*6,c:["198,243,106","198,243,106","255,255,235","255,120,90"][Math.random()*4|0]}))};R();addEventListener("resize",R);
+new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(c);
+(function d(t){if(vis&&!rm){x.clearRect(0,0,W,H);x.globalCompositeOperation="lighter";for(const p of ps){p.y-=.05+p.z*.3;if(p.y<-20){p.y=H+20;p.x=Math.random()*W}const r=(p.z>.88?9:1+p.z*2)*3,a=(p.z>.88?.12:.25+p.z*.5)*(.6+.4*Math.sin(t*.002+p.w)),g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,r);g.addColorStop(0,`rgba(${p.c},${a})`);g.addColorStop(1,`rgba(${p.c},0)`);x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,r,0,6.3);x.fill()}}requestAnimationFrame(d)})(0)})();
+render();cartUI();
+</script></body></html>
