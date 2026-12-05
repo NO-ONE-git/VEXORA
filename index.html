@@ -10,7 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="fx.css?v=2">
 </head>
 <body>
   <div class="announcement">COMPLIMENTARY DELIVERY ON ORDERS OVER ₦150,000 <span>✦</span> WORLDWIDE STYLE, LOCAL ENERGY</div>
@@ -30,6 +31,7 @@
 
   <main>
     <section class="hero">
+      <div class="hero-bg" id="heroBg" aria-hidden="true"><div class="bg-blob blob-a"></div><div class="bg-blob blob-b"></div><div class="bg-blob blob-c"></div><div class="bg-beam"></div><div class="bg-floor"></div><canvas id="heroFx"></canvas><div class="bg-grain"></div><div class="bg-vignette"></div></div>
       <div class="hero-copy">
         <p class="eyebrow"><span class="live-dot"></span> THE NEW STANDARD OF STREET CULTURE</p>
         <h1>FIND YOUR<br><em>FORWARD.</em></h1>
@@ -40,7 +42,7 @@
       <div class="hero-visual">
         <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
         <div class="hero-label">VXR / 001<br><small>THE EVERYDAY ICON</small></div>
-        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1200&q=90" alt="Red performance sneaker in dramatic studio lighting" class="hero-shoe">
+        <div class="shoe-stage" id="shoeStage"><div class="shoe-shadow"></div><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1200&q=90" alt="Red performance sneaker in dramatic studio lighting" class="hero-shoe" fetchpriority="high"><button class="hero-price" id="heroPrice" type="button" aria-label="View featured sneaker"><small>FEATURED · BEST SELLER</small><b id="heroPriceName">NIKE AIR MAX PULSE</b><strong id="heroPriceValue">₦145,000</strong><span>VIEW &amp; ADD TO BAG ↗</span></button></div>
         <div class="hero-stamp">MOVE<br>DIFFERENT.</div>
         <div class="hero-side-note">DESIGNED TO STAND OUT — BUILT TO MOVE</div>
       </div>
@@ -87,7 +89,7 @@
     </section>
   </main>
 
-  <footer class="footer"><div class="footer-top"><a class="logo" href="#">VEXORA<span>®</span></a><p>STEP BEYOND ORDINARY.</p><a href="#shop" class="back-top">BACK TO TOP ↑</a></div><div class="footer-bottom"><span>© 2026 VEXORA. DEMO STORE.</span><span>BUILT FOR THE NEXT MOVE.</span><span><a href="#story">ABOUT</a> &nbsp; <a href="mailto:hello@vexora.example">CONTACT</a></span></div></footer>
+  <footer class="footer"><div class="footer-top"><a class="logo" href="#">VEXORA<span>®</span></a><p>STEP BEYOND ORDINARY.</p><a href="#" class="back-top">BACK TO TOP ↑</a></div><div class="footer-bottom"><span>© 2026 VEXORA. DEMO STORE.</span><span>BUILT FOR THE NEXT MOVE.</span><span><a href="#story">ABOUT</a> &nbsp; <a href="mailto:hello@vexora.example">CONTACT</a></span></div></footer>
 
   <div class="overlay" id="overlay"></div>
   <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag" aria-hidden="true">
@@ -99,6 +101,7 @@
 
   <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-label="Product details"><button class="close-btn modal-close" id="modalClose" aria-label="Close product details">×</button><div id="modalContent"></div></div>
   <div class="toast" id="toast" role="status"></div>
-  <script src="app.js"></script>
+  <script src="app.js?v=2"></script>
+  <script src="fx.js?v=2"></script>
 </body>
 </html>
